@@ -93,3 +93,22 @@ if (lightbox) {
   lightbox.querySelector("[data-lightbox-close]").addEventListener("click", close);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 }
+
+// Cookie consent (Google Consent Mode v2). The default "denied" state is set in the <head>.
+(() => {
+  const banner = document.getElementById("cookie-banner");
+  if (!banner) return;
+  const KEY = "cookieConsent";
+  const show = () => banner.classList.remove("hidden");
+  const hide = () => banner.classList.add("hidden");
+  if (!localStorage.getItem(KEY)) show();
+  banner.querySelectorAll("[data-consent]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const choice = btn.dataset.consent;
+      localStorage.setItem(KEY, choice);
+      if (typeof gtag === "function") gtag("consent", "update", { analytics_storage: choice });
+      hide();
+    })
+  );
+  document.querySelectorAll("[data-consent-open]").forEach((el) => el.addEventListener("click", show));
+})();

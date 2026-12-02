@@ -1,0 +1,10 @@
+{#- Cookie consent banner. Shown until the visitor chooses; main.js stores the choice and updates Google Consent Mode. -#}
+<div id="cookie-banner" class="hidden fixed left-0 right-0 z-50 p-4" style="bottom:0" role="dialog" aria-live="polite" aria-labelledby="cookie-banner-title">
+<div class="max-w-4xl mx-auto p-6 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<p class="text-sm text-gray-600 dark:text-gray-300"><span id="cookie-banner-title" class="font-bold text-gray-800 dark:text-white">We value your privacy.</span> We use analytics cookies to understand how visitors use this site. They are only set if you accept.</p>
+<div class="flex flex-shrink-0 space-x-3">
+<button type="button" data-consent="denied" class="px-6 py-2 text-gray-700 bg-gray-100 rounded-md hover:bg-datafox-blue hover:text-white dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-datafox-blue dark:hover:text-white transition-colors">Decline</button>
+<button type="button" data-consent="granted" class="px-6 py-2 text-white bg-datafox-blue rounded-md hover:underline transition-colors">Accept</button>
+</div>
+</div>
+</div>
