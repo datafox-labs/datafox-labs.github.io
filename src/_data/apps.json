@@ -16,7 +16,8 @@
     ],
     "marketplaceUrl": "https://www.zendesk.com/marketplace/apps/support/978211/messaging-for-viber-by-datafox/",
     "summary": "Engage with your Viber™ users via Zendesk Suite (Sunshine Conversations). Unleash the full Zendesk power - with omnichannel routing, macros, triggers, ticket assignments and so much more!",
-    "body": "<p><strong>Benefits of using Messaging for Viber:</strong>&nbsp;</p><ul><li>⚡Quick no-code installation</li><li>✉️ Send text, files and images back to Viber users&nbsp;</li><li>🏷️ Add macros, triggers, tags to Viber tickets&nbsp;</li><li>📊 Create custom reports in Explore on tickets from Viber</li><li>&nbsp;📈 Monitor Viber tickets in real-time on live dashboards on Explore (With Zendesk Suite Professional and above)</li></ul>"
+    "body": "<p><strong>Benefits of using Messaging for Viber:</strong>&nbsp;</p><ul><li>⚡Quick no-code installation</li><li>✉️ Send text, files and images back to Viber users&nbsp;</li><li>🏷️ Add macros, triggers, tags to Viber tickets&nbsp;</li><li>📊 Create custom reports in Explore on tickets from Viber</li><li>&nbsp;📈 Monitor Viber tickets in real-time on live dashboards on Explore (With Zendesk Suite Professional and above)</li></ul>",
+    "metaDescription": "Connect Viber to Zendesk Suite via Sunshine Conversations. Handle Viber chats with omnichannel routing, macros, triggers and Explore reports."
   },
   {
     "slug": "messaging-for-telegram",
@@ -35,7 +36,8 @@
     ],
     "marketplaceUrl": "https://www.zendesk.com/marketplace/apps/support/1008961/messaging-for-telegram-by-datafox-labs/",
     "summary": "Engage with your Telegram™ users via Zendesk Suite (Sunshine Conversations). Unleash the full Zendesk power - with omnichannel routing, macros, triggers, ticket assignments and so much more!",
-    "body": "<p><strong>Benefits of using Messaging for Telegram:</strong></p><ul><li>⚡Quick no-code installation</li><li>✉️ Send text, files and images back to Telegram users</li><li>🏷️ Add macros, triggers, tags to Telegram tickets</li><li>📊 Create custom reports in Explore on tickets from Telegram</li><li>📈 Monitor Telegram tickets in real-time on live dashboards on Explore (With Zendesk Suite Professional and above)</li></ul>"
+    "body": "<p><strong>Benefits of using Messaging for Telegram:</strong></p><ul><li>⚡Quick no-code installation</li><li>✉️ Send text, files and images back to Telegram users</li><li>🏷️ Add macros, triggers, tags to Telegram tickets</li><li>📊 Create custom reports in Explore on tickets from Telegram</li><li>📈 Monitor Telegram tickets in real-time on live dashboards on Explore (With Zendesk Suite Professional and above)</li></ul>",
+    "metaDescription": "Connect Telegram to Zendesk Suite via Sunshine Conversations. Handle Telegram chats with omnichannel routing, macros, triggers and Explore reports."
   },
   {
     "slug": "csat-opt-out",
@@ -51,7 +53,8 @@
     ],
     "marketplaceUrl": "https://www.zendesk.com/marketplace/apps/support/1113977/csat-opt-out/",
     "summary": "Empower your customers with control over CSAT surveys — branded opt-in/out pages, seamless preference management, fewer tickets for your team, and less risk of churn from survey fatigue.",
-    "body": "<p><strong>Allow customers to opt-in and out of your CSAT surveys.</strong></p><ul><li>Configure your opt-in and opt-out pages with your branding.</li><li>Give your customers flexibility to control whether they want to receive CSAT surveys or not.</li><li>Effortlessly monitor and manage your customers' CSAT preferences directly in the app.</li><li>Say goodbye to extra tickets — opt-out customers from CSAT surveys seamlessly.</li></ul>"
+    "body": "<p><strong>Allow customers to opt-in and out of your CSAT surveys.</strong></p><ul><li>Configure your opt-in and opt-out pages with your branding.</li><li>Give your customers flexibility to control whether they want to receive CSAT surveys or not.</li><li>Effortlessly monitor and manage your customers' CSAT preferences directly in the app.</li><li>Say goodbye to extra tickets — opt-out customers from CSAT surveys seamlessly.</li></ul>",
+    "metaDescription": "Let customers opt in or out of Zendesk CSAT surveys with branded preference pages, fewer extra tickets and less survey fatigue."
   },
   {
     "slug": "ticket-deleter",

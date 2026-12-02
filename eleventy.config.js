@@ -1,3 +1,8 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+const site = JSON.parse(readFileSync(new URL("./src/_data/site.json", import.meta.url), "utf8"));
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
   // Serve the favicon from the site root as well, since browsers request /favicon.ico.
@@ -13,11 +18,43 @@ export default function (eleventyConfig) {
       year: "numeric", month: "long", day: "numeric", timeZone: "UTC",
     })
   );
+  // Safe JSON for <script type="application/ld+json"> blocks.
+  eleventyConfig.addFilter("jsonld", (obj) =>
+    JSON.stringify(obj).replace(/</g, "\\u003c")
+  );
 
   // Docs pages, ordered alphabetically by title (matches the original site).
   eleventyConfig.addCollection("docs", (api) =>
     api.getFilteredByTag("doc").filter((d) => d.data.sections).sort((a, b) => a.data.title.localeCompare(b.data.title))
   );
+
+  // Hide the contact email from scrapers: links/text are written encoded and
+  // decoded in the browser by main.js (the original site did the same).
+  eleventyConfig.addTransform("obfuscateEmail", function (html) {
+    if (!this.page.outputPath?.endsWith(".html")) return html;
+    const email = site.email;
+    const enc = Buffer.from([...email].reverse().join("")).toString("base64");
+    const fallback = email.replace("@", " [at] ");
+    return html
+      .replaceAll(`href="mailto:${email}"`, `href="#contact" data-mail="${enc}"`)
+      .replace(new RegExp(`>([^<>]*?)${email.replace(/[.]/g, "\\.")}([^<>]*?)<`, "g"),
+        (_, pre, post) => `>${pre}<span data-mail-text="${enc}">${fallback}</span>${post}<`);
+  });
+
+  // Fill in the Content-Security-Policy meta tag, hashing every inline script so
+  // only the site's own inline code may run.
+  eleventyConfig.addTransform("csp", function (html) {
+    if (!this.page.outputPath?.endsWith(".html")) return html;
+    const csp = structuredClone(site.csp ?? {});
+    if (!html.includes("__CSP__")) return html;
+    const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)]
+      .map((m) => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`);
+    csp["script-src"] = [...(csp["script-src"] ?? []), ...new Set(hashes)];
+    const value = Object.entries(csp)
+      .map(([k, v]) => [k, ...v].join(" "))
+      .join("; ");
+    return html.replace("__CSP__", value);
+  });
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

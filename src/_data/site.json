@@ -7,18 +7,89 @@
   "linkedin": "https://www.linkedin.com/company/datafox-labs/",
   "marketplace": "https://www.zendesk.com/marketplace/partners/datafox-labs",
   "userGuideBase": "https://datafox-labs.github.io/user-guide",
-  "googleAnalyticsId": "G-Q3Z4VX1E42",
   "nav": [
-    { "label": "Home", "url": "/" },
-    { "label": "About", "url": "/about/" },
-    { "label": "Apps", "url": "/apps/" },
-    { "label": "Documentation", "url": "/docs/" }
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "About",
+      "url": "/about/"
+    },
+    {
+      "label": "Apps",
+      "url": "/apps/"
+    },
+    {
+      "label": "Documentation",
+      "url": "/docs/"
+    }
   ],
   "footerNav": [
-    { "label": "Home", "url": "/" },
-    { "label": "Apps", "url": "/apps/" },
-    { "label": "About", "url": "/about/" },
-    { "label": "Documentation", "url": "/docs/" },
-    { "label": "Terms of Use", "url": "/terms-of-use/" }
-  ]
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Apps",
+      "url": "/apps/"
+    },
+    {
+      "label": "About",
+      "url": "/about/"
+    },
+    {
+      "label": "Documentation",
+      "url": "/docs/"
+    },
+    {
+      "label": "Terms of Use",
+      "url": "/terms-of-use/"
+    }
+  ],
+  "gtmId": "GTM-5FM55HTV",
+  "description": "Datafox Labs builds custom applications and integrations for Zendesk, messaging platforms and customer service tools.",
+  "locale": "en_US",
+  "csp": {
+    "default-src": [
+      "'self'"
+    ],
+    "script-src": [
+      "'self'",
+      "https://*.googletagmanager.com"
+    ],
+    "style-src": [
+      "'self'",
+      "'unsafe-inline'"
+    ],
+    "img-src": [
+      "'self'",
+      "data:",
+      "https://datafox-labs.github.io",
+      "https://*.google-analytics.com",
+      "https://*.googletagmanager.com"
+    ],
+    "font-src": [
+      "'self'"
+    ],
+    "connect-src": [
+      "'self'",
+      "https://*.google-analytics.com",
+      "https://*.analytics.google.com",
+      "https://*.googletagmanager.com"
+    ],
+    "frame-src": [
+      "https://*.googletagmanager.com"
+    ],
+    "object-src": [
+      "'none'"
+    ],
+    "base-uri": [
+      "'self'"
+    ],
+    "form-action": [
+      "'self'"
+    ],
+    "upgrade-insecure-requests": []
+  }
 }
