@@ -1,0 +1,24 @@
+{
+  "name": "Datafox Labs",
+  "tagline": "Innovative solutions for modern businesses.",
+  "url": "https://datafox-labs.github.io",
+  "email": "help.datafox@gmail.com",
+  "github": "https://github.com/Datafox-Labs",
+  "linkedin": "https://www.linkedin.com/company/datafox-labs/",
+  "marketplace": "https://www.zendesk.com/marketplace/partners/datafox-labs",
+  "userGuideBase": "https://datafox-labs.github.io/user-guide",
+  "googleAnalyticsId": "G-Q3Z4VX1E42",
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "Apps", "url": "/apps/" },
+    { "label": "Documentation", "url": "/docs/" }
+  ],
+  "footerNav": [
+    { "label": "Home", "url": "/" },
+    { "label": "Apps", "url": "/apps/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "Documentation", "url": "/docs/" },
+    { "label": "Terms of Use", "url": "/terms-of-use/" }
+  ]
+}
