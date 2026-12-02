@@ -1,0 +1,72 @@
+[
+  {
+    "slug": "messaging-for-viber",
+    "title": "Messaging for Viber",
+    "category": "Support",
+    "updated": "2025-09-13",
+    "technologies": [
+      "Messaging"
+    ],
+    "image": "/assets/images/messaging-for-viber.webp",
+    "imageAlt": "Messaging for Viber",
+    "screenshots": [
+      "/assets/images/screenshots/messaging-for-viber-1.webp",
+      "/assets/images/screenshots/messaging-for-viber-2.webp",
+      "/assets/images/screenshots/messaging-for-viber-3.webp"
+    ],
+    "marketplaceUrl": "https://www.zendesk.com/marketplace/apps/support/978211/messaging-for-viber-by-datafox/",
+    "summary": "Engage with your Viber™ users via Zendesk Suite (Sunshine Conversations). Unleash the full Zendesk power - with omnichannel routing, macros, triggers, ticket assignments and so much more!",
+    "body": "<p><strong>Benefits of using Messaging for Viber:</strong>&nbsp;</p><ul><li>⚡Quick no-code installation</li><li>✉️ Send text, files and images back to Viber users&nbsp;</li><li>🏷️ Add macros, triggers, tags to Viber tickets&nbsp;</li><li>📊 Create custom reports in Explore on tickets from Viber</li><li>&nbsp;📈 Monitor Viber tickets in real-time on live dashboards on Explore (With Zendesk Suite Professional and above)</li></ul>"
+  },
+  {
+    "slug": "messaging-for-telegram",
+    "title": "Messaging for Telegram",
+    "category": "Support",
+    "updated": "2025-09-13",
+    "technologies": [
+      "Messaging"
+    ],
+    "image": "/assets/images/messaging-for-telegram.webp",
+    "imageAlt": "Messaging for Telegram",
+    "screenshots": [
+      "/assets/images/screenshots/messaging-for-telegram-1.webp",
+      "/assets/images/screenshots/messaging-for-telegram-2.webp",
+      "/assets/images/screenshots/messaging-for-telegram-3.webp"
+    ],
+    "marketplaceUrl": "https://www.zendesk.com/marketplace/apps/support/1008961/messaging-for-telegram-by-datafox-labs/",
+    "summary": "Engage with your Telegram™ users via Zendesk Suite (Sunshine Conversations). Unleash the full Zendesk power - with omnichannel routing, macros, triggers, ticket assignments and so much more!",
+    "body": "<p><strong>Benefits of using Messaging for Telegram:</strong></p><ul><li>⚡Quick no-code installation</li><li>✉️ Send text, files and images back to Telegram users</li><li>🏷️ Add macros, triggers, tags to Telegram tickets</li><li>📊 Create custom reports in Explore on tickets from Telegram</li><li>📈 Monitor Telegram tickets in real-time on live dashboards on Explore (With Zendesk Suite Professional and above)</li></ul>"
+  },
+  {
+    "slug": "csat-opt-out",
+    "title": "CSAT Opt-out",
+    "category": "Support",
+    "updated": "2025-09-13",
+    "image": "/assets/images/csat-opt-out.webp",
+    "imageAlt": "CSAT Opt-out",
+    "screenshots": [
+      "/assets/images/screenshots/csat-opt-out-1.webp",
+      "/assets/images/screenshots/csat-opt-out-2.webp",
+      "/assets/images/screenshots/csat-opt-out-3.webp"
+    ],
+    "marketplaceUrl": "https://www.zendesk.com/marketplace/apps/support/1113977/csat-opt-out/",
+    "summary": "Empower your customers with control over CSAT surveys — branded opt-in/out pages, seamless preference management, fewer tickets for your team, and less risk of churn from survey fatigue.",
+    "body": "<p><strong>Allow customers to opt-in and out of your CSAT surveys.</strong></p><ul><li>Configure your opt-in and opt-out pages with your branding.</li><li>Give your customers flexibility to control whether they want to receive CSAT surveys or not.</li><li>Effortlessly monitor and manage your customers' CSAT preferences directly in the app.</li><li>Say goodbye to extra tickets — opt-out customers from CSAT surveys seamlessly.</li></ul>"
+  },
+  {
+    "slug": "ticket-deleter",
+    "title": "Ticket Deleter",
+    "category": "Support",
+    "updated": "2025-08-29",
+    "image": "/assets/images/ticket-deleter.webp",
+    "imageAlt": "Ticket Deleter",
+    "screenshots": [
+      "/assets/images/screenshots/ticket-deleter-1.webp",
+      "/assets/images/screenshots/ticket-deleter-2.webp",
+      "/assets/images/screenshots/ticket-deleter-3.webp"
+    ],
+    "marketplaceUrl": "https://www.zendesk.com/marketplace/apps/support/1008245/ticket-deleter/",
+    "summary": "Bulk-delete closed Zendesk Support tickets—efficient, affordable, and fully automated.",
+    "body": "<p>Ticket Deleter is a lightweight Zendesk Support app that enables batch deletion of closed or solved tickets with just a few clicks. Ideal for agents and admins seeking streamlined cleanup, this tool automates routine maintenance without manual overhead. Start with a free 3-day trial—then, enjoy full access for just USD 3.00 per agent per month. Built by DataFox Labs, Ticket Deleter (v 1.6.12) already serves dozens of teams looking to keep their Support instance clean.&nbsp;</p>"
+  }
+]

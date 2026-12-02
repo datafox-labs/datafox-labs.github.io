@@ -1,0 +1,28 @@
+---
+layout: layouts/base.njk
+title: Documentation
+metaTitle: Documentation - Complete Guides & API Reference | Datafox Labs
+description: Comprehensive documentation, API references, and step-by-step tutorials for all Datafox Labs applications. Get started quickly with our detailed guides, integration examples, and troubleshooting resources.
+permalink: /docs/
+ctaSpaced: true
+---
+<div>
+<div class="container p-8 mx-auto xl:px-0 "><div class="flex flex-wrap"><div class="flex items-center w-full"><div class="max-w-4xl mx-auto text-center">
+<h1 class="text-4xl font-heading leading-snug tracking-tight text-gray-800 lg:text-5xl lg:leading-tight xl:text-6xl xl:leading-tight dark:text-white">Documentation</h1>
+<p class="py-5 text-xl leading-normal text-gray-500 lg:text-xl xl:text-2xl dark:text-gray-300">Comprehensive guides and references for all Datafox Labs applications</p></div></div></div></div>
+<div class="container p-8 mx-auto xl:px-0 ">
+<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+{%- for doc in collections.docs %}
+<article class="group cursor-pointer"><a href="{{ doc.url }}">
+<div class="bg-white dark:bg-gray-800 rounded-2xl p-6 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<div class="w-16 h-16 bg-datafox-100 rounded-xl flex items-center justify-center mb-4"><svg class="w-8 h-8 text-datafox-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg></div>
+<h2 class="text-xl font-heading text-gray-800 dark:text-white group-hover:text-datafox-blue dark:group-hover:text-white transition-colors mb-3">{{ doc.data.title }}</h2>
+<p class="text-gray-600 dark:text-gray-400 mb-4 text-sm"></p>
+<div class="mb-4"><h3 class="text-sm font-semibold text-gray-800 dark:text-white mb-2">Documentation Sections:</h3>
+<ul class="space-y-1">{% for s in doc.data.sections %}<li class="text-sm text-gray-400 dark:text-gray-500">{{ s.title }}</li>{% endfor %}</ul></div>
+<div class="flex items-center justify-between mt-6"><div class="flex items-center text-datafox-blue group-hover:text-datafox-navy dark:group-hover:text-white transition-colors"><span class="text-sm font-medium">View full documentation</span><svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></div></div>
+</div></a></article>
+{%- endfor %}
+</div></div>
+{% include "partials/cta.njk" %}
+</div>

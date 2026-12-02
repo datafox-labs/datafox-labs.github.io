@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+title: Our Applications
+metaTitle: Custom Zendesk & Platform Extensions | Datafox Labs
+description: Explore Datafox Labs' specialized applications for Zendesk, messaging platforms, and customer service tools. Custom integrations and extensions that enhance your existing platforms with powerful automation and workflow improvements.
+permalink: /apps/
+ctaTitle: Ready to explore our applications?
+ctaText: Contact us to learn more about how our apps can help your business grow.
+ctaSpaced: true
+---
+<div>
+<div class="container p-8 mx-auto xl:px-0 "><div class="flex flex-wrap"><div class="flex items-center w-full"><div class="max-w-4xl mx-auto text-center">
+<h1 class="text-4xl font-heading leading-snug tracking-tight text-gray-800 lg:text-5xl lg:leading-tight xl:text-6xl xl:leading-tight dark:text-white">Our Applications</h1>
+<p class="py-5 text-xl leading-normal text-gray-500 lg:text-xl xl:text-2xl dark:text-gray-300">Explore our suite of powerful applications designed to help your business succeed</p></div></div></div></div>
+<div class="container p-8 mx-auto xl:px-0 ">
+<div class="grid gap-10 lg:grid-cols-2 xl:grid-cols-3">
+{%- for app in apps %}
+<article class="group cursor-pointer">
+<div class="overflow-hidden rounded-2xl bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+<a class="block p-6 pb-4" href="/apps/{{ app.slug }}/">
+<div class="relative w-full h-48 mb-4 bg-gray-100 dark:bg-gray-700 rounded-xl overflow-hidden"><div class="relative overflow-hidden h-full w-full"><img alt="{{ app.imageAlt }}" loading="lazy" decoding="async" class="object-cover group-hover:scale-105 transition-transform duration-300" style="position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent" src="{{ app.image }}"/></div></div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xl font-heading text-gray-800 dark:text-white group-hover:text-datafox-blue dark:group-hover:text-white transition-colors">{{ app.title }}</h3>
+<span class="px-3 py-1 text-sm font-medium text-datafox-blue bg-datafox-100 rounded-full">{{ app.category }}</span></div>
+<p class="text-gray-600 dark:text-gray-400 mb-4">{{ app.summary }}</p></a>
+<div class="flex items-center justify-between px-6 pb-6">
+<div class="flex space-x-3"><a href="{{ app.marketplaceUrl }}" target="_blank" rel="noopener noreferrer" class="text-sm text-datafox-blue hover:text-datafox-navy transition-colors flex items-center">View App<svg class="w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg></a></div>
+<a class="flex items-center text-datafox-blue group-hover:text-datafox-navy dark:group-hover:text-white transition-colors" href="/apps/{{ app.slug }}/"><span class="text-sm font-medium">Learn More</span><svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></a></div></div></article>
+{%- endfor %}
+</div></div>
+{% include "partials/cta.njk" %}
+</div>
