@@ -1,0 +1,67 @@
+{#- Structured data (schema.org JSON-LD) for search engines. -#}
+{%- set orgId = site.url ~ "/#organization" -%}
+{%- set org = {
+  "@type": "Organization",
+  "@id": orgId,
+  "name": site.name,
+  "url": site.url ~ "/",
+  "logo": "/assets/images/apple-touch-icon.png" | absoluteUrl(site.url),
+  "description": site.description,
+  "sameAs": [site.github, site.linkedin, site.marketplace]
+} -%}
+{%- if page.url == "/" %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@graph": [org, {
+      "@type": "WebSite",
+      "@id": site.url ~ "/#website",
+      "name": site.name,
+      "url": site.url ~ "/",
+      "publisher": { "@id": orgId }
+    }]
+  } | jsonld | safe }}</script>
+{%- elif app %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@graph": [{
+      "@type": "SoftwareApplication",
+      "name": app.title,
+      "description": app.summary,
+      "url": pageUrl,
+      "image": app.image | absoluteUrl(site.url),
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Zendesk app",
+      "operatingSystem": "Web (Zendesk)",
+      "dateModified": app.updated,
+      "installUrl": app.marketplaceUrl,
+      "author": { "@id": orgId },
+      "publisher": org
+    }, {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url ~ "/" },
+        { "@type": "ListItem", "position": 2, "name": "Apps", "item": site.url ~ "/apps/" },
+        { "@type": "ListItem", "position": 3, "name": app.title, "item": pageUrl }
+      ]
+    }]
+  } | jsonld | safe }}</script>
+{%- elif sections %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@graph": [{
+      "@type": "TechArticle",
+      "headline": title,
+      "description": description,
+      "url": pageUrl,
+      "author": { "@id": orgId },
+      "publisher": org
+    }, {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url ~ "/" },
+        { "@type": "ListItem", "position": 2, "name": "Documentation", "item": site.url ~ "/docs/" },
+        { "@type": "ListItem", "position": 3, "name": title, "item": pageUrl }
+      ]
+    }]
+  } | jsonld | safe }}</script>
+{%- endif %}

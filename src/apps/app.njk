@@ -11,8 +11,9 @@ ctaText: Contact us today to learn how this application can help your business.
 eleventyComputed:
   title: "{{ app.title }}"
   metaTitle: "{{ app.title }} - Custom Solution | Datafox Labs"
-  description: "{{ app.summary }} {{ app.title }} is a specialized extension that enhances your existing platform capabilities. Custom-built by Datafox Labs to extend and automate your business workflows."
+  description: "{{ app.metaDescription or app.summary }}"
   ogImage: "{{ app.image }}"
+  ogImageAlt: "{{ app.title }} by Datafox Labs"
   ctaTitle: "Ready to get started with {{ app.title }}?"
 ---
 {%- macro viewLink(app) -%}

@@ -1,5 +1,14 @@
 // Small progressive enhancements replacing the original site's React behaviour.
 
+// Contact email: written encoded in the HTML (see eleventy.config.js) to keep it from scrapers.
+const decodeMail = (enc) => atob(enc).split("").reverse().join("");
+document.querySelectorAll("[data-mail]").forEach((a) => {
+  a.href = "mailto:" + decodeMail(a.dataset.mail);
+});
+document.querySelectorAll("[data-mail-text]").forEach((el) => {
+  el.textContent = decodeMail(el.dataset.mailText);
+});
+
 // Theme toggle (light / dark), persisted like next-themes does.
 function applyTheme(theme) {
   const root = document.documentElement;
