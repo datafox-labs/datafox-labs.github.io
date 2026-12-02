@@ -56,9 +56,11 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     // Google Consent Mode v2: nothing is stored until the visitor accepts (see the cookie banner).
+    var consent = 'denied';
+    try { if (localStorage.getItem('cookieConsent') === 'granted') consent = 'granted'; } catch (e) {}
     gtag('consent', 'default', {
       ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
-      analytics_storage: localStorage.getItem('cookieConsent') === 'granted' ? 'granted' : 'denied',
+      analytics_storage: consent,
       wait_for_update: 500
     });
     gtag('js', new Date());

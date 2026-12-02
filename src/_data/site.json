@@ -5,7 +5,6 @@
   "email": "help.datafox@gmail.com",
   "github": "https://github.com/Datafox-Labs",
   "linkedin": "https://www.linkedin.com/company/datafox-labs/",
-  "marketplace": "https://www.zendesk.com/marketplace/partners/datafox-labs",
   "userGuideBase": "https://datafox-labs.github.io/user-guide",
   "nav": [
     {
@@ -45,6 +44,10 @@
     {
       "label": "Terms of Use",
       "url": "/terms-of-use/"
+    },
+    {
+      "label": "Privacy Policy",
+      "url": "/privacy-policy/"
     }
   ],
   "gtmId": "GTM-5FM55HTV",

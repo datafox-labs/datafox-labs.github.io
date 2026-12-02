@@ -99,13 +99,16 @@ if (lightbox) {
   const banner = document.getElementById("cookie-banner");
   if (!banner) return;
   const KEY = "cookieConsent";
+  // Storage can throw when the browser blocks site data; then the banner simply shows on each visit.
+  const read = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const save = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
   const show = () => banner.classList.remove("hidden");
   const hide = () => banner.classList.add("hidden");
-  if (!localStorage.getItem(KEY)) show();
+  if (!read()) show();
   banner.querySelectorAll("[data-consent]").forEach((btn) =>
     btn.addEventListener("click", () => {
       const choice = btn.dataset.consent;
-      localStorage.setItem(KEY, choice);
+      save(choice);
       if (typeof gtag === "function") gtag("consent", "update", { analytics_storage: choice });
       hide();
     })
