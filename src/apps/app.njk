@@ -12,7 +12,7 @@ eleventyComputed:
   title: "{{ app.title }}"
   metaTitle: "{{ app.title }} - Custom Solution | Datafox Labs"
   description: "{{ app.metaDescription or app.summary }}"
-  ogImage: "{{ app.image }}"
+  ogImage: "/assets/images/og/{{ app.slug }}.jpg"
   ogImageAlt: "{{ app.title }} by Datafox Labs"
   ctaTitle: "Ready to get started with {{ app.title }}?"
 ---

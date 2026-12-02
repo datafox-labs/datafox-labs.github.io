@@ -31,6 +31,15 @@ templates rather than inventing new Tailwind classes, or they won't have any sty
 Doc screenshots are served from the separate [`user-guide`](https://github.com/datafox-labs/user-guide) repo
 (`https://datafox-labs.github.io/user-guide/...`). Don't create a `user-guide/` folder here, or it will clash with that site.
 
+## Images
+
+Run `npm run images` after adding or changing images in `src/assets/images/`, and commit the results.
+
+- It compresses every PNG, WebP and JPEG losslessly. Pixels are never changed, metadata is stripped, and a file is only replaced when the new one is smaller.
+- It regenerates the social preview images in `src/assets/images/og/` as 1200x630 JPEGs. Each page links to one of them through `og:image`. App pages use `og/<app slug>.jpg`.
+- To give a new page or app a preview image, add its source to `OG_IMAGES` in `scripts/optimize-images.mjs`. If the crop cuts off something important, add a crop position, for example `["about_us.webp", "top"]`.
+- `npm run images -- --dry-run` shows what would change without writing anything. `--skip-og` runs only the compression step.
+
 ## Deploy
 
 Pushing to `main` runs `.github/workflows/pages.yml`, which builds the site and publishes `_site/`.
