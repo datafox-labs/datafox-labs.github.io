@@ -60,16 +60,19 @@
     "slug": "ticket-deleter",
     "title": "Ticket Deleter",
     "category": "Support",
-    "updated": "2025-08-29",
+    "updated": "2026-12-09",
     "image": "/assets/images/ticket-deleter.webp",
     "imageAlt": "Ticket Deleter",
     "screenshots": [
       "/assets/images/screenshots/ticket-deleter-1.webp",
       "/assets/images/screenshots/ticket-deleter-2.webp",
-      "/assets/images/screenshots/ticket-deleter-3.webp"
+      "/assets/images/screenshots/ticket-deleter-3.webp",
+      "/assets/images/screenshots/ticket-deleter-4.webp",
+      "/assets/images/screenshots/ticket-deleter-5.webp"
     ],
     "marketplaceUrl": "https://www.zendesk.com/marketplace/apps/support/1008245/ticket-deleter/",
-    "summary": "Bulk-delete closed Zendesk Support tickets—efficient, affordable, and fully automated.",
-    "body": "<p>Ticket Deleter is a lightweight Zendesk Support app that enables batch deletion of closed or solved tickets with just a few clicks. Ideal for agents and admins seeking streamlined cleanup, this tool automates routine maintenance without manual overhead. Start with a free 3-day trial—then, enjoy full access for just USD 3.00 per agent per month. Built by DataFox Labs, Ticket Deleter (v 1.6.12) already serves dozens of teams looking to keep their Support instance clean.&nbsp;</p>"
+    "summary": "Bulk-delete old Zendesk tickets with smart filters, background deletion, delete history and saved filter presets.",
+    "body": "<p>Ticket Deleter is a lightweight Zendesk Support app that deletes old solved and closed tickets in bulk with just a few clicks. Find exactly the tickets you want by status, age, date range, tags, channel, group, brand, priority, type, requester and organization, review them, then delete them safely. Start with a free 3-day trial—then, enjoy full access for just USD 3.00 per agent per month.</p><p><strong>New in version 2.1.0:</strong></p><ul><li>⏱️ Quick age filters, such as tickets not updated in 1+ year</li><li>🔎 More filters, and any mix of ticket statuses</li><li>⚡ Deletion finishes in the background, so agents keep working</li><li>📋 Delete history with CSV export, plus reusable filter presets</li><li>🛡️ Preview mode and clearer confirmations before anything is permanently deleted</li></ul>",
+    "metaDescription": "Bulk-delete old solved and closed Zendesk tickets with smart filters, background deletion, delete history and filter presets."
   }
 ]
