@@ -31,17 +31,20 @@ export default function (eleventyConfig) {
     api.getFilteredByTag("doc").filter((d) => d.data.sections).sort((a, b) => a.data.title.localeCompare(b.data.title))
   );
 
-  // Hide the contact email from scrapers: links/text are written encoded and
-  // decoded in the browser by main.js (the original site did the same).
+  // Hide the contact email from scrapers. The HTML never contains the address:
+  // links carry it base64-encoded, and visible text is written backwards and
+  // flipped back by CSS (bidi override), so people see it correctly while the
+  // source only holds the reversed string. main.js swaps in the real address
+  // after the visitor first interacts with the page (see main.js).
   eleventyConfig.addTransform("obfuscateEmail", function (html) {
     if (!this.page.outputPath?.endsWith(".html")) return html;
     const email = site.email;
-    const enc = Buffer.from([...email].reverse().join("")).toString("base64");
-    const fallback = email.replace("@", " [at] ");
+    const reversed = [...email].reverse().join("");
+    const enc = Buffer.from(reversed).toString("base64");
     return html
-      .replaceAll(`href="mailto:${email}"`, `href="#contact" data-mail="${enc}"`)
+      .replaceAll(`href="mailto:${email}"`, `href="/contact/" data-mail="${enc}"`)
       .replace(new RegExp(`>([^<>]*?)${email.replace(/[.]/g, "\\.")}([^<>]*?)<`, "g"),
-        (_, pre, post) => `>${pre}<span data-mail-text="${enc}">${fallback}</span>${post}<`);
+        (_, pre, post) => `>${pre}<span data-mail-text="${enc}" style="unicode-bidi:bidi-override;direction:rtl">${reversed}</span>${post}<`);
   });
 
   // Fill in the Content-Security-Policy meta tag, hashing every inline script so

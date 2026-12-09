@@ -1,13 +1,22 @@
 // Small progressive enhancements replacing the original site's React behaviour.
 
-// Contact email: written encoded in the HTML (see eleventy.config.js) to keep it from scrapers.
+// Contact email: the HTML only holds it encoded/reversed (see eleventy.config.js).
+// The real address is put in place on the visitor's first interaction, which
+// scraping bots that just load or render the page don't produce. Until then the
+// text still reads correctly (CSS flips it), and email links go to /contact/.
 const decodeMail = (enc) => atob(enc).split("").reverse().join("");
-document.querySelectorAll("[data-mail]").forEach((a) => {
-  a.href = "mailto:" + decodeMail(a.dataset.mail);
-});
-document.querySelectorAll("[data-mail-text]").forEach((el) => {
-  el.textContent = decodeMail(el.dataset.mailText);
-});
+const MAIL_EVENTS = ["pointerdown", "pointermove", "touchstart", "keydown", "focusin", "wheel", "scroll"];
+function revealMail() {
+  MAIL_EVENTS.forEach((ev) => removeEventListener(ev, revealMail, true));
+  document.querySelectorAll("[data-mail]").forEach((a) => {
+    a.href = "mailto:" + decodeMail(a.dataset.mail);
+  });
+  document.querySelectorAll("[data-mail-text]").forEach((el) => {
+    el.textContent = decodeMail(el.dataset.mailText);
+    el.removeAttribute("style");
+  });
+}
+MAIL_EVENTS.forEach((ev) => addEventListener(ev, revealMail, { capture: true, passive: true }));
 
 // Theme toggle (light / dark), persisted like next-themes does.
 function applyTheme(theme) {
