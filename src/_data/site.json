@@ -3,6 +3,10 @@
   "tagline": "Innovative solutions for modern businesses.",
   "url": "https://datafox-labs.github.io",
   "email": "help.datafox@gmail.com",
+  "contact": {
+    "endpoint": "https://script.google.com/macros/s/AKfycbwqxLWOoMjR0MKnvwlgwSbfifukoA5ZdgPMssQLea2LSVhyOsh1GZAl1ni7crOOqzaK/exec",
+    "turnstileSiteKey": "0x4AAAAAAA_adzwAjtjW6oZ2"
+  },
   "github": "https://github.com/Datafox-Labs",
   "linkedin": "https://www.linkedin.com/company/datafox-labs/",
   "userGuideBase": "https://datafox-labs.github.io/user-guide",
@@ -59,7 +63,8 @@
     ],
     "script-src": [
       "'self'",
-      "https://*.googletagmanager.com"
+      "https://*.googletagmanager.com",
+      "https://challenges.cloudflare.com"
     ],
     "style-src": [
       "'self'",
@@ -79,10 +84,13 @@
       "'self'",
       "https://*.google-analytics.com",
       "https://*.analytics.google.com",
-      "https://*.googletagmanager.com"
+      "https://*.googletagmanager.com",
+      "https://script.google.com",
+      "https://script.googleusercontent.com"
     ],
     "frame-src": [
-      "https://*.googletagmanager.com"
+      "https://*.googletagmanager.com",
+      "https://challenges.cloudflare.com"
     ],
     "object-src": [
       "'none'"

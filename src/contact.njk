@@ -1,0 +1,66 @@
+---
+layout: layouts/base.njk
+title: Contact Us
+description: "Contact Datafox Labs about our Zendesk applications, app support or custom development. Send us a message and we'll reply by email."
+permalink: /contact/
+pageCss:
+  - /assets/css/contact.css
+topics:
+  - General enquiry
+  - App support
+  - Custom development
+  - Partnership
+  - Other
+---
+{#- Topics must match TOPICS in apps-script/contact-form/Code.gs. -#}
+<div><div class="container p-8 mx-auto xl:px-0 "><div class="flex flex-wrap"><div class="flex items-center w-full"><div class="max-w-4xl mx-auto text-center">
+<h1 class="text-4xl font-heading leading-snug tracking-tight text-gray-800 lg:text-5xl lg:leading-tight xl:text-6xl xl:leading-tight dark:text-white">Contact Us</h1>
+<p class="py-5 text-xl leading-normal text-gray-500 lg:text-xl xl:text-2xl dark:text-gray-300">Questions about our apps, need support, or have a project in mind? Send us a message and we'll get back to you by email.</p>
+</div></div></div></div>
+
+<div class="container p-8 mx-auto xl:px-0 "><div class="contact-card max-w-2xl mx-auto">
+{%- if contactReady %}
+<noscript><p class="contact-note">The contact form needs JavaScript. You can email us instead at <a href="mailto:{{ site.email }}" class="text-datafox-blue hover:underline">{{ site.email }}</a>.</p></noscript>
+<form id="contact-form" method="post" novalidate data-endpoint="{{ site.contact.endpoint }}" data-sitekey="{{ site.contact.turnstileSiteKey }}">
+  <div class="contact-grid">
+    <div class="contact-field">
+      <label for="cf-name">Name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100">
+    </div>
+    <div class="contact-field">
+      <label for="cf-email">Email</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="254">
+    </div>
+    <div class="contact-field">
+      <label for="cf-company">Company <span class="contact-optional">(optional)</span></label>
+      <input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="150">
+    </div>
+    <div class="contact-field">
+      <label for="cf-topic">Topic</label>
+      <select id="cf-topic" name="topic" required>
+        {%- for t in topics %}
+        <option value="{{ t }}">{{ t }}</option>
+        {%- endfor %}
+      </select>
+    </div>
+    <div class="contact-field contact-wide">
+      <label for="cf-message">Message</label>
+      <textarea id="cf-message" name="message" rows="6" required minlength="10" maxlength="5000"></textarea>
+    </div>
+  </div>
+  {#- Honeypot: hidden from people and screen readers; bots that fill it in are ignored. #}
+  <div class="contact-hp" aria-hidden="true">
+    <label for="cf-ref">Leave this field empty</label>
+    <input id="cf-ref" name="contact_ref" type="text" tabindex="-1" autocomplete="off">
+  </div>
+  <div id="cf-turnstile" class="contact-turnstile"></div>
+  <p class="contact-note">We use what you send only to reply to your message. It is stored in Google Sheets, and the spam check is provided by Cloudflare Turnstile. See our <a href="/privacy-policy/" class="text-datafox-blue hover:underline">Privacy Policy</a>.</p>
+  <button type="submit" class="contact-submit" disabled>Send message</button>
+  <p class="contact-status" data-status role="status" aria-live="polite"></p>
+  <p class="contact-note hidden" data-fallback>You can also email us at <a href="mailto:{{ site.email }}" class="text-datafox-blue hover:underline">{{ site.email }}</a>.</p>
+</form>
+{%- else %}
+<p class="contact-note">Email us at <a href="mailto:{{ site.email }}" class="text-datafox-blue hover:underline">{{ site.email }}</a> and we'll get back to you.</p>
+{%- endif %}
+</div></div>
+</div>

@@ -52,6 +52,9 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/assets/fonts/7b0b24f36b1a6d0b-s.p.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  {%- for href in pageCss %}
+  <link rel="stylesheet" href="{{ href }}">
+  {%- endfor %}
 
   {%- if site.gtmId %}
   <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -78,5 +81,8 @@
 {% include "partials/footer.njk" %}
 {%- if site.gtmId %}{% include "partials/cookie-banner.njk" %}{% endif %}
 <script src="/assets/js/main.js" defer></script>
+{%- for src in pageJs %}
+<script src="{{ src }}" defer></script>
+{%- endfor %}
 </body>
 </html>

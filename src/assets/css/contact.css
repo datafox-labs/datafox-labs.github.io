@@ -1,0 +1,112 @@
+/* Contact form (/contact/). site.css is the original site's compiled Tailwind
+   build and lacks most form utilities, so the form is styled here. */
+.contact-card {
+  padding: 2rem;
+  background-color: #fff;
+  border: 1px solid rgb(229 231 235);
+  border-radius: 0.75rem;
+}
+.dark .contact-card { background: rgb(31 41 55); border-color: rgb(55 65 81); }
+
+.contact-grid { display: grid; gap: 1.25rem; }
+@media (min-width: 640px) {
+  .contact-grid { grid-template-columns: 1fr 1fr; }
+  .contact-wide { grid-column: 1 / -1; }
+}
+
+.contact-field label {
+  display: block;
+  margin-bottom: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(55 65 81);
+}
+.dark .contact-field label { color: rgb(229 231 235); }
+.contact-optional { font-weight: 400; color: rgb(107 114 128); }
+.dark .contact-optional { color: rgb(156 163 175); }
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font: inherit;
+  font-size: 1rem;
+  color: rgb(17 24 39);
+  background-color: #fff;
+  border: 1px solid rgb(209 213 219);
+  border-radius: 0.375rem;
+}
+.contact-field textarea { resize: vertical; min-height: 9rem; }
+/* Own chevron so it sits inset from the edge like the text does. */
+.contact-field select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236b7280' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  background-size: 1.25rem;
+}
+.dark .contact-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239ca3af' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+}
+.dark .contact-field input,
+.dark .contact-field select,
+.dark .contact-field textarea {
+  color: #fff;
+  background-color: rgb(17 24 39);
+  border-color: rgb(75 85 99);
+}
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  outline: 2px solid rgb(67 56 255);
+  outline-offset: 1px;
+  border-color: rgb(67 56 255);
+}
+
+/* Honeypot: off-screen rather than display:none, which some bots skip. */
+.contact-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-turnstile { margin-top: 1.5rem; min-height: 65px; }
+
+.contact-note {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgb(75 85 99);
+}
+.dark .contact-note { color: rgb(209 213 219); }
+.contact-card > .contact-note:first-child { margin-top: 0; }
+
+.contact-submit {
+  margin-top: 1.25rem;
+  padding: 0.75rem 1.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgb(67 56 255);
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.contact-submit:hover { background: rgb(37 36 101); }
+.contact-submit:focus-visible { outline: 2px solid rgb(67 56 255); outline-offset: 2px; }
+.contact-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+.dark .contact-submit:hover { background: rgb(88 80 255); }
+
+.contact-status { margin-top: 1rem; font-size: 0.9375rem; }
+.contact-status:empty { display: none; }
+.contact-status[data-kind="success"] { color: rgb(21 128 61); }
+.contact-status[data-kind="error"] { color: rgb(185 28 28); }
+.dark .contact-status[data-kind="success"] { color: rgb(74 222 128); }
+.dark .contact-status[data-kind="error"] { color: rgb(248 113 113); }
+.dark .contact-status[data-kind="info"] { color: rgb(209 213 219); }
