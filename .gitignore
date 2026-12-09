@@ -2,3 +2,4 @@ node_modules/
 _site/
 .remember/
 .DS_Store
+references/
