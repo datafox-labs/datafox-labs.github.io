@@ -8,6 +8,8 @@ export default function (eleventyConfig) {
   // Serve the favicon from the site root as well, since browsers request /favicon.ico.
   eleventyConfig.addPassthroughCopy({ "src/assets/images/favicon.ico": "favicon.ico" });
   eleventyConfig.addPassthroughCopy("src/site.webmanifest");
+  // Files served as-is from the site root (e.g. Google Search Console verification).
+  eleventyConfig.addPassthroughCopy({ static: "." });
 
   // Is a nav item ("/" or a section prefix like "/apps/") the current page's section?
   eleventyConfig.addFilter("isActive", (navUrl, pageUrl) =>
