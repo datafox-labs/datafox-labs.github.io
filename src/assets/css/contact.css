@@ -76,7 +76,8 @@
   overflow: hidden;
 }
 
-.contact-turnstile { margin-top: 1.5rem; min-height: 65px; }
+/* Invisible Turnstile widget: takes no space. */
+.contact-turnstile { margin: 0; }
 
 .contact-note {
   margin-top: 1rem;
@@ -88,6 +89,9 @@
 .contact-card > .contact-note:first-child { margin-top: 0; }
 
 .contact-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
   margin-top: 1.25rem;
   padding: 0.75rem 1.75rem;
   font-size: 1rem;
@@ -103,10 +107,47 @@
 .contact-submit:disabled { opacity: 0.5; cursor: not-allowed; }
 .dark .contact-submit:hover { background: rgb(88 80 255); }
 
-.contact-status { margin-top: 1rem; font-size: 0.9375rem; }
-.contact-status:empty { display: none; }
-.contact-status[data-kind="success"] { color: rgb(21 128 61); }
-.contact-status[data-kind="error"] { color: rgb(185 28 28); }
-.dark .contact-status[data-kind="success"] { color: rgb(74 222 128); }
-.dark .contact-status[data-kind="error"] { color: rgb(248 113 113); }
-.dark .contact-status[data-kind="info"] { color: rgb(209 213 219); }
+/* Sending state: spinner + "Sending…" inside the button. */
+.contact-spinner {
+  display: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-top-color: #fff;
+  border-radius: 9999px;
+  animation: contact-spin 0.7s linear infinite;
+}
+.contact-submit[aria-busy="true"] .contact-spinner { display: inline-block; }
+.contact-submit[aria-busy="true"]:disabled { opacity: 0.85; cursor: progress; }
+@keyframes contact-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .contact-spinner { animation-duration: 2s; } }
+
+/* Result message at the top of the form; fades out after a few seconds. */
+.contact-alert {
+  display: none;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  border: 1px solid;
+  border-radius: 0.5rem;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+.contact-alert[data-kind] { display: flex; }
+.contact-alert.is-shown { opacity: 1; transform: none; }
+.contact-alert-icon { display: none; flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.0625rem; }
+.contact-alert[data-kind="success"] [data-icon="success"],
+.contact-alert[data-kind="error"] [data-icon="error"] { display: block; }
+.contact-alert-fallback { display: none; margin-top: 0.25rem; }
+.contact-alert[data-kind="error"] .contact-alert-fallback { display: block; }
+.contact-alert-fallback a { font-weight: 600; text-decoration: underline; color: inherit; }
+
+.contact-alert[data-kind="success"] { color: rgb(21 128 61); background: rgb(240 253 244); border-color: rgb(187 247 208); }
+.contact-alert[data-kind="error"] { color: rgb(185 28 28); background: rgb(254 242 242); border-color: rgb(254 202 202); }
+.dark .contact-alert[data-kind="success"] { color: rgb(134 239 172); background: rgb(34 197 94 / 0.12); border-color: rgb(74 222 128 / 0.35); }
+.dark .contact-alert[data-kind="error"] { color: rgb(252 165 165); background: rgb(239 68 68 / 0.12); border-color: rgb(248 113 113 / 0.35); }
+@media (prefers-reduced-motion: reduce) { .contact-alert { transition: none; transform: none; } }

@@ -22,6 +22,17 @@ topics:
 {%- if contactReady %}
 <noscript><p class="contact-note">The contact form needs JavaScript. You can email us instead at <a href="mailto:{{ site.email }}" class="text-datafox-blue hover:underline">{{ site.email }}</a>.</p></noscript>
 <form id="contact-form" method="post" novalidate data-endpoint="{{ site.contact.endpoint }}" data-sitekey="{{ site.contact.turnstileSiteKey }}">
+  {#- Result message: always in the page so screen readers announce changes; shown by contact.js. #}
+  <div class="contact-alert-region" role="status" aria-live="polite">
+    <div class="contact-alert" data-alert>
+      <svg class="contact-alert-icon" data-icon="success" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+      <svg class="contact-alert-icon" data-icon="error" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"/></svg>
+      <div>
+        <p data-alert-text></p>
+        <p class="contact-alert-fallback" data-fallback>You can also email us at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+      </div>
+    </div>
+  </div>
   <div class="contact-grid">
     <div class="contact-field">
       <label for="cf-name">Name</label>
@@ -55,9 +66,7 @@ topics:
   </div>
   <div id="cf-turnstile" class="contact-turnstile"></div>
   <p class="contact-note">We use what you send only to reply to your message. It is stored in Google Sheets, and the spam check is provided by Cloudflare Turnstile. See our <a href="/privacy-policy/" class="text-datafox-blue hover:underline">Privacy Policy</a>.</p>
-  <button type="submit" class="contact-submit" disabled>Send message</button>
-  <p class="contact-status" data-status role="status" aria-live="polite"></p>
-  <p class="contact-note hidden" data-fallback>You can also email us at <a href="mailto:{{ site.email }}" class="text-datafox-blue hover:underline">{{ site.email }}</a>.</p>
+  <button type="submit" class="contact-submit" disabled><span class="contact-spinner" aria-hidden="true"></span><span data-label>Send message</span></button>
 </form>
 {%- else %}
 <p class="contact-note">Email us at <a href="mailto:{{ site.email }}" class="text-datafox-blue hover:underline">{{ site.email }}</a> and we'll get back to you.</p>
